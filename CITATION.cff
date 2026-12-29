@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it using the metadata below."
+title: "Satellite Observations of River Corridors Downstream of Major Reservoirs in Vietnam and the Mekong Basin"
+version: "1.0.0"
+date-released: "2026-12-28"
+doi: "10.5281/zenodo.25714326"
+license: "CC-BY-NC-4.0"
+type: dataset
+url: "https://doi.org/10.5281/zenodo.25714325"
+repository-code: "https://github.com/toan1108/mekongsense-downstream-corridors"
+authors:
+  - family-names: Pham
+    given-names: Duc Toan
+    orcid: "https://orcid.org/0009-0002-6085-4246"
+  - family-names: Tran
+    given-names: Tam
+    orcid: "https://orcid.org/0009-0004-3363-6192"
+keywords:
+  - remote sensing
+  - river corridors
+  - reservoirs
+  - SWOT
+  - Sentinel-1
+  - Sentinel-2
+  - ICESat-2
+  - flood mapping
+  - Mekong
+  - Vietnam
+abstract: >-
+  Analysis-ready, public-satellite-only dataset covering 81 river corridors
+  downstream of major reservoirs in Vietnam, Laos, Cambodia, and China
+  (EPSG:4326, EGM2008, ISO-8601 UTC), combining corridor polygons,
+  Sentinel-1/2 river widths, 10 m SAR flood masks, SWOT L2 HR
+  (RiverSP_Node/PIXC) water surface elevations, and ICESat-2 ATL13 laser
+  altimetry.

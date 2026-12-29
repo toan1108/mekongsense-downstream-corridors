@@ -1,0 +1,8 @@
+# Keep large Zenodo archive files out of Git
+release_v1.0/
+*.zip
+*.tif
+*.parquet
+__pycache__/
+*.pyc
+.DS_Store
