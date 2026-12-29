@@ -92,4 +92,4 @@ If you use this dataset, please cite it using [`CITATION.cff`](./CITATION.cff) o
 ## Issues, Requests & Optional Support
 
 - Found an issue or want to suggest additional river corridors for `v2.0`? Open a **GitHub Issue**.
-- This dataset is released free for research and education. If it saves you time and you would like to help cover hosting/processing costs (completely optional), you can configure or use the **Sponsor** button on this repository once enabled.
+- This dataset is released free for research and education. If it saves you time and you would like to help cover hosting and processing costs (completely optional), you can support via [Buy Me a Coffee](https://buymeacoffee.com/phamtoan).
