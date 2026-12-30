@@ -1,0 +1,58 @@
+# Satellite Observations of River Corridors Downstream of Major Reservoirs in Vietnam and the Mekong Basin
+
+> Analysis-ready, public-satellite-only multi-sensor dataset covering **81 river corridors** downstream of major reservoirs across **52 river/sub-basin labels** in Vietnam, Laos, Cambodia, and China (`4,124.32 km` centerline, `9,205.03 km²` area; bbox `lon [100.765448, 109.312589]`, `lat [10.858024, 22.509217]`; `2020-01-01` → `2026-12-22`). All spatial data use `EPSG:4326`, water surface elevations use `EGM2008` (meters), and timestamps use `ISO-8601 UTC` (`...Z`). Zero synthetic observations (`is_synthetic == False`). License: `CC-BY-NC-4.0`.
+>
+> **Concept DOI (always latest):** <https://doi.org/10.5281/zenodo.25714325> · **Version `1.0.1` DOI:** <https://doi.org/10.5281/zenodo.25775203> · **GitHub:** <https://github.com/toan1108/mekongsense-downstream-corridors> · **Direct Archive (`66.56 MB`, byte-identical to `v1.0.0`):** <https://zenodo.org/records/25775203/files/release_v1.0.zip?download=1>
+
+## File Selector (Flat Top-Level vs Inside Archive)
+
+| Task / Use Case | File | Location | Format | Size / Rows |
+|---|---|---|---|---:|
+| Browse all 81 reaches, basins, tiers, dates | `catalog_v1.0.csv` | GitHub & Zenodo (flat) | CSV (UTF-8) | `18,068 B` (`81` rows) |
+| Check exact column names, units & QA notes | `DATA_DICTIONARY.md` | GitHub & Zenodo (flat) | Markdown | `5,905 B` |
+| Verify SHA-256 & paths of all 970 files | `manifest_v1.0.json` | GitHub & Zenodo (flat) | JSON | `319,286 B` |
+| Machine-readable Dataset JSON-LD | `croissant.json` | GitHub & Zenodo (flat) | Croissant 1.0 | ~16.6 KB |
+| Typed schema for `catalog_v1.0.csv` | `datapackage.json` | GitHub & Zenodo (flat) | Frictionless v2 | ~8.4 KB |
+| Citation metadata with ORCIDs & DOIs | `CITATION.cff` | GitHub & Zenodo (flat) | CFF 1.2.0 | ~2.0 KB |
+| Full multi-sensor dataset archive | `release_v1.0.zip` | [Zenodo direct download](https://zenodo.org/records/25775203/files/release_v1.0.zip?download=1) | ZIP (`970` files) | `66.56 MB` |
+| Corridor polygons | `spatial_masks/<reach_id>_corridor_polygon.geojson` | Inside zip | GeoJSON | `81` files |
+| River widths (S1 + S2) | `spatial_corridors/corridor_sar_width_<reach_id>.parquet` | Inside zip | Parquet | `81` files (`183,455` rows) |
+| SWOT WSE (`RiverSP_Node` / `PIXC`) | `spatial_corridors/downstream_swot_nodes_<reach_id>.parquet` | Inside zip | Parquet | `81` files (`550,128` rows) |
+| ICESat-2 ATL13 elevations | `spatial_corridors/downstream_atl13_<reach_id>.csv` | Inside zip | CSV | `48` files (`893` rows) |
+| 10 m SAR flood inundation masks | `spatial_corridors/sar_flood_masks/<reach_id>/*.tif` | Inside zip | uint8 GeoTIFF | `593` files |
+
+## Critical Rules for AI Agents & Automated Pipelines
+
+1. **DO NOT run bare `swot.dropna()`**: `d_x_area_m2` in SWOT Parquet files is **`100%` `NaN`** (`550,128 / 550,128` rows; upstream Hydrocron `no_data` sentinel retained for schema stability). Use `swot.dropna(subset=["wse_m_egm2008", "width_m"])`.
+2. **`slope_m_m` missingness**: `1.62%` `NaN` (`8,934 / 550,128` rows) in SWOT Parquet files.
+3. **Zero-width SAR/S2 rows**: `width_m == 0.0` appears in `0.49%` (`902 / 183,455` rows), mostly Sentinel-2 bins on narrow shaded mountain streams.
+4. **CRS, Vertical Datum & Time**: `EPSG:4326` (WGS84), `EGM2008` orthometric height in meters, `ISO-8601 UTC` timestamps ending in `Z`.
+5. **Flood-mask raster encoding**: Single-band `uint8` GeoTIFF (`~10 m`, `EPSG:4326`, `nodata = 255`): `0` = dry land inside corridor, `1` = water/inundated surface, `255` = NoData/shadow/outside corridor.
+6. **ICESat-2 `ATL13` availability**: Only `48 / 81` reaches have `downstream_atl13_<reach_id>.csv`; missing reaches are `DATA_GAP` (no ground track intersected the corridor).
+7. **SWOT product breakdown**: `71` reaches use `RiverSP_Node` (SWORD node IDs) and `10` reaches use `PIXC` fallback (spatial bin IDs). See `catalog_v1.0.csv` column `swot_product_type`.
+8. **Benchmark subset (`GOLD_15`)**: `buon_kuop_main`, `buon_tua_srah_main`, `dak_bla_1_main`, `hoa_binh_main`, `plei_krong_main`, `se_san_3_main`, `se_san_3a_main`, `se_san_4_main`, `se_san_4a_main`, `song_ba_ha_main`, `song_bung_4_main`, `song_tranh_2_main`, `srepok_3_main`, `thuong_kon_tum_main`, `yali_falls_main`.
+9. **QA Advisory reaches (`STANDARD_QA_ADVISORY`, `6`)**: `a_vuong_main`, `a_luoi_main` (steep canyon SWOT median uphill jumps `> 48 m`); `da_ban_main`, `song_quao_main`, `quang_tri_main`, `nam_chien_1_main` (`< 35` SWOT rows).
+10. **Non-commercial license**: `CC-BY-NC-4.0` — free for research and education with attribution; commercial reuse requires author permission.
+11. **No synthetic or gauge data**: `is_synthetic` is always `False`; all observations come from public satellite archives (Sentinel-1, Sentinel-2, SWOT L2 HR, ICESat-2 ATL13).
+
+## Quick Code Snippets
+
+### Python (`pandas` + `geopandas`)
+```python
+import geopandas as gpd
+import pandas as pd
+
+cat = pd.read_csv("catalog_v1.0.csv")
+gold = cat[cat["tier"] == "GOLD_15"]
+rid = "buon_kuop_main"
+poly = gpd.read_file(f"release_v1.0/spatial_masks/{rid}_corridor_polygon.geojson")
+swot = pd.read_parquet(f"release_v1.0/spatial_corridors/downstream_swot_nodes_{rid}.parquet")
+swot_valid = swot.dropna(subset=["wse_m_egm2008", "width_m"])
+```
+
+### DuckDB
+```sql
+SELECT reach_id, basin_name, trimmed_centerline_km, n_swot_rows, swot_product_type
+FROM read_csv_auto('catalog_v1.0.csv')
+WHERE tier = 'GOLD_15';
+```

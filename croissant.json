@@ -1,0 +1,520 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "Satellite Observations of River Corridors Downstream of Major Reservoirs in Vietnam and the Mekong Basin",
+  "description": "Analysis-ready, public-satellite-only dataset providing multi-sensor observations for 81 river corridors downstream of major reservoirs across 52 river/sub-basin labels in Vietnam, Laos, Cambodia, and China (4,124.32 km total centerline; 9,205.03 km² total corridor area; EPSG:4326; EGM2008 meters; ISO-8601 UTC; 2020-01-01 to 2026-12-22). Includes 81 corridor polygons (GeoJSON), 81 Sentinel-1/2 river width time series (Parquet, 183,455 rows), 81 SWOT L2 HR water surface elevation tables (Parquet, 550,128 rows; 71 RiverSP_Node + 10 PIXC), 48 ICESat-2 ATL13 laser altimetry tables (CSV, 893 rows), and 593 10 m uint8 SAR flood masks (GeoTIFF). Version 1.0.1 keeps release_v1.0.zip byte-identical to v1.0.0 and exposes flat top-level AI-ready catalogs and metadata.",
+  "version": "1.0.1",
+  "datePublished": "2026-12-30",
+  "inLanguage": "en",
+  "isLiveDataset": false,
+  "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://doi.org/10.5281/zenodo.25714325",
+  "citeAs": "Pham, Duc Toan, & Tran, Tam MT (2026). Satellite Observations of River Corridors Downstream of Major Reservoirs in Vietnam and the Mekong Basin (Version 1.0.1). Zenodo. https://doi.org/10.5281/zenodo.25714325",
+  "creator": [
+    {
+      "@type": "sc:Person",
+      "name": "Duc Toan Pham",
+      "givenName": "Duc Toan",
+      "familyName": "Pham",
+      "identifier": "https://orcid.org/0009-0002-6085-4246",
+      "affiliation": {
+        "@type": "sc:Organization",
+        "name": "Independent Researcher"
+      }
+    },
+    {
+      "@type": "sc:Person",
+      "name": "Tam MT Tran",
+      "givenName": "Tam MT",
+      "familyName": "Tran",
+      "identifier": "https://orcid.org/0009-0004-3363-6192",
+      "affiliation": {
+        "@type": "sc:Organization",
+        "name": "Southern Institute of Water Resources Research"
+      }
+    }
+  ],
+  "keywords": [
+    "remote sensing",
+    "river corridors",
+    "downstream reservoirs",
+    "Sentinel-1",
+    "Sentinel-2",
+    "SWOT",
+    "SWOT RiverSP",
+    "SWOT PIXC",
+    "ICESat-2",
+    "ATL13",
+    "water surface elevation",
+    "river width",
+    "flood mapping",
+    "SAR flood masks",
+    "1D/2D hydraulic modeling",
+    "hydrodynamic calibration",
+    "EGM2008",
+    "Parquet",
+    "GeoTIFF",
+    "GeoJSON",
+    "Mekong Basin",
+    "Vietnam",
+    "Southeast Asia",
+    "Red River",
+    "Da River",
+    "Sesan",
+    "Srepok",
+    "Ba River",
+    "Hoa Binh"
+  ],
+  "spatialCoverage": {
+    "@type": "sc:Place",
+    "name": "Vietnam, Laos, Cambodia, and China (Mekong and major river basins)",
+    "geo": {
+      "@type": "sc:GeoShape",
+      "box": "10.858024 100.765448 22.509217 109.312589"
+    }
+  },
+  "temporalCoverage": "2020-01-01/2026-12-22",
+  "variableMeasured": [
+    "water surface elevation (m, EGM2008)",
+    "river width (m)",
+    "water area (ha)",
+    "SAR flood inundation mask (10 m uint8)",
+    "water surface slope (m/m)"
+  ],
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "release_v1_0_zip",
+      "name": "release_v1.0.zip",
+      "description": "Complete dataset archive (970 files; byte-identical to v1.0.0).",
+      "contentUrl": "https://zenodo.org/records/25775203/files/release_v1.0.zip?download=1",
+      "encodingFormat": "application/zip",
+      "contentSize": "66559466 B",
+      "sha256": "18cc8a9ec69fb45bccc9b9e2c77a46259034ffa29c147c4445cec876d1cf8d5d"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "catalog_v1_0_csv",
+      "name": "catalog_v1.0.csv",
+      "description": "Reach-level summary catalog for all 81 downstream river corridors.",
+      "contentUrl": "catalog_v1.0.csv",
+      "encodingFormat": "text/csv",
+      "contentSize": "18068 B",
+      "sha256": "ba5f68fe39488b2b3a1699bd0457899665aa345a0c8d25b4a774c0d606c4ca31"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "manifest_v1_0_json",
+      "name": "manifest_v1.0.json",
+      "description": "Machine-readable manifest with per-file SHA-256 checksums for all 970 archived files.",
+      "contentUrl": "manifest_v1.0.json",
+      "encodingFormat": "application/json",
+      "contentSize": "319286 B",
+      "sha256": "707fbc44d14006d40c875e3d5d0941e00f05b02d50034b7e887c5114b3655c79"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "data_dictionary_md",
+      "name": "DATA_DICTIONARY.md",
+      "description": "Complete schema, units, and QA notes for GeoJSON, Parquet, CSV, and GeoTIFF layers.",
+      "contentUrl": "DATA_DICTIONARY.md",
+      "encodingFormat": "text/markdown",
+      "contentSize": "5905 B",
+      "sha256": "bf8ba8c5e958b6acd5d3c202bea4b30ef9e2d579e7324ae8d5c49c8057e0e278"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "readme_md",
+      "name": "README.md",
+      "description": "Dataset overview, quickstart snippets, limitations, and citation guide.",
+      "contentUrl": "README.md",
+      "encodingFormat": "text/markdown",
+      "contentSize": "11265 B",
+      "sha256": "bad3f1d13b01aec317f02e9d38a8b2b092c097a3e47f9b06e849c7ac1935e22f"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "llms_txt",
+      "name": "llms.txt",
+      "description": "Concise AI-agent guide, file selector, and schema caveats (llmstxt.org).",
+      "contentUrl": "llms.txt",
+      "encodingFormat": "text/plain",
+      "contentSize": "5465 B",
+      "sha256": "de5b51356e8eadc7cb72611f33d28b9ded802d8220cdd2d37df0213bf7515c78"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "citation_cff",
+      "name": "CITATION.cff",
+      "description": "Citation File Format 1.2.0 metadata with author ORCIDs and affiliations.",
+      "contentUrl": "CITATION.cff",
+      "encodingFormat": "text/yaml",
+      "contentSize": "2237 B",
+      "sha256": "5371e0ad12c0ebd08ea8cb34f06fe942f8a479f2c0f21f951c958654efb72044"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "datapackage_json",
+      "name": "datapackage.json",
+      "description": "Frictionless Data Package v2 typed schema and resource hashes.",
+      "contentUrl": "datapackage.json",
+      "encodingFormat": "application/json",
+      "contentSize": "8578 B",
+      "sha256": "dd827217102a204b9dd3e6f8c9397b65dbe0157ae903f7d6a4e0bcddfa09b4a9"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "catalog_v1_0",
+      "name": "catalog_v1_0",
+      "description": "Reach-level summary table for all 81 downstream river corridors across 52 river/sub-basin labels.",
+      "key": {
+        "@id": "catalog_v1_0/reach_id"
+      },
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "catalog_v1_0/reach_id",
+          "name": "reach_id",
+          "description": "Unique corridor reach identifier (<dam_id>_main).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "catalog_v1_0_csv"
+            },
+            "extract": {
+              "column": "reach_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "catalog_v1_0/dam_id",
+          "name": "dam_id",
+          "description": "Upstream dam identifier.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "catalog_v1_0_csv"
+            },
+            "extract": {
+              "column": "dam_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "catalog_v1_0/basin_name",
+          "name": "basin_name",
+          "description": "River / sub-basin label.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "catalog_v1_0_csv"
+            },
+            "extract": {
+              "column": "basin_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "catalog_v1_0/tier",
+          "name": "tier",
+          "description": "GOLD_15, STANDARD, or STANDARD_QA_ADVISORY.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "catalog_v1_0_csv"
+            },
+            "extract": {
+              "column": "tier"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "catalog_v1_0/qa_note",
+          "name": "qa_note",
+          "description": "Quality advisory or benchmark note.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "catalog_v1_0_csv"
+            },
+            "extract": {
+              "column": "qa_note"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "catalog_v1_0/dam_lon",
+          "name": "dam_lon",
+          "description": "Upstream dam longitude (EPSG:4326).",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "catalog_v1_0_csv"
+            },
+            "extract": {
+              "column": "dam_lon"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "catalog_v1_0/dam_lat",
+          "name": "dam_lat",
+          "description": "Upstream dam latitude (EPSG:4326).",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "catalog_v1_0_csv"
+            },
+            "extract": {
+              "column": "dam_lat"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "catalog_v1_0/downstream_dam_id",
+          "name": "downstream_dam_id",
+          "description": "Next downstream dam ID if applicable.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "catalog_v1_0_csv"
+            },
+            "extract": {
+              "column": "downstream_dam_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "catalog_v1_0/trimmed_centerline_km",
+          "name": "trimmed_centerline_km",
+          "description": "Final trimmed downstream corridor length (km).",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "catalog_v1_0_csv"
+            },
+            "extract": {
+              "column": "trimmed_centerline_km"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "catalog_v1_0/corridor_area_km2",
+          "name": "corridor_area_km2",
+          "description": "Corridor polygon area (km²).",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "catalog_v1_0_csv"
+            },
+            "extract": {
+              "column": "corridor_area_km2"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "catalog_v1_0/corridor_half_width_m",
+          "name": "corridor_half_width_m",
+          "description": "Buffer half-width around centerline (m).",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "catalog_v1_0_csv"
+            },
+            "extract": {
+              "column": "corridor_half_width_m"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "catalog_v1_0/n_sar_rows",
+          "name": "n_sar_rows",
+          "description": "Row count in corridor_sar_width Parquet.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "catalog_v1_0_csv"
+            },
+            "extract": {
+              "column": "n_sar_rows"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "catalog_v1_0/n_swot_rows",
+          "name": "n_swot_rows",
+          "description": "Row count in downstream_swot_nodes Parquet.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "catalog_v1_0_csv"
+            },
+            "extract": {
+              "column": "n_swot_rows"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "catalog_v1_0/swot_product_type",
+          "name": "swot_product_type",
+          "description": "RiverSP_Node (71 reaches) or PIXC (10 reaches).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "catalog_v1_0_csv"
+            },
+            "extract": {
+              "column": "swot_product_type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "catalog_v1_0/n_atl13_rows",
+          "name": "n_atl13_rows",
+          "description": "Row count in ICESat-2 ATL13 CSV (0 if DATA_GAP).",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "catalog_v1_0_csv"
+            },
+            "extract": {
+              "column": "n_atl13_rows"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "catalog_v1_0/n_flood_masks",
+          "name": "n_flood_masks",
+          "description": "Count of 10 m uint8 SAR GeoTIFF flood masks.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "catalog_v1_0_csv"
+            },
+            "extract": {
+              "column": "n_flood_masks"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "catalog_v1_0/sar_date_min",
+          "name": "sar_date_min",
+          "description": "Earliest Sentinel-1/2 observation (ISO-8601 UTC).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "catalog_v1_0_csv"
+            },
+            "extract": {
+              "column": "sar_date_min"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "catalog_v1_0/sar_date_max",
+          "name": "sar_date_max",
+          "description": "Latest Sentinel-1/2 observation (ISO-8601 UTC).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "catalog_v1_0_csv"
+            },
+            "extract": {
+              "column": "sar_date_max"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "catalog_v1_0/swot_date_min",
+          "name": "swot_date_min",
+          "description": "Earliest SWOT observation (ISO-8601 UTC).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "catalog_v1_0_csv"
+            },
+            "extract": {
+              "column": "swot_date_min"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "catalog_v1_0/swot_date_max",
+          "name": "swot_date_max",
+          "description": "Latest SWOT observation (ISO-8601 UTC).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "catalog_v1_0_csv"
+            },
+            "extract": {
+              "column": "swot_date_max"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "sameAs": "https://github.com/toan1108/mekongsense-downstream-corridors",
+  "identifier": "10.5281/zenodo.25714325"
+}

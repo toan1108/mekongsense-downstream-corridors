@@ -1,0 +1,238 @@
+{
+  "profile": "data-package",
+  "name": "river-corridors-downstream-reservoirs-vietnam-mekong",
+  "title": "Satellite Observations of River Corridors Downstream of Major Reservoirs in Vietnam and the Mekong Basin",
+  "version": "1.0.1",
+  "description": "Analysis-ready, public-satellite-only dataset providing multi-sensor observations for 81 river corridors downstream of major reservoirs across 52 river/sub-basin labels in Vietnam, Laos, Cambodia, and China (4,124.32 km total centerline; 9,205.03 km² total corridor area; EPSG:4326; EGM2008 meters; ISO-8601 UTC; 2020-01-01 to 2026-12-22). Includes 81 corridor polygons (GeoJSON), 81 Sentinel-1/2 river width time series (Parquet, 183,455 rows), 81 SWOT L2 HR water surface elevation tables (Parquet, 550,128 rows; 71 RiverSP_Node + 10 PIXC), 48 ICESat-2 ATL13 laser altimetry tables (CSV, 893 rows), and 593 10 m uint8 SAR flood masks (GeoTIFF). Version 1.0.1 keeps release_v1.0.zip byte-identical to v1.0.0 and exposes flat top-level AI-ready catalogs and metadata.",
+  "keywords": [
+    "remote sensing",
+    "river corridors",
+    "downstream reservoirs",
+    "Sentinel-1",
+    "Sentinel-2",
+    "SWOT",
+    "SWOT RiverSP",
+    "SWOT PIXC",
+    "ICESat-2",
+    "ATL13",
+    "water surface elevation",
+    "river width",
+    "flood mapping",
+    "SAR flood masks",
+    "1D/2D hydraulic modeling",
+    "hydrodynamic calibration",
+    "EGM2008",
+    "Parquet",
+    "GeoTIFF",
+    "GeoJSON",
+    "Mekong Basin",
+    "Vietnam",
+    "Southeast Asia",
+    "Red River",
+    "Da River",
+    "Sesan",
+    "Srepok",
+    "Ba River",
+    "Hoa Binh"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-NC-4.0",
+      "path": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "title": "Creative Commons Attribution-NonCommercial 4.0 International"
+    }
+  ],
+  "contributors": [
+    {
+      "title": "Duc Toan Pham",
+      "role": "author",
+      "organization": "Independent Researcher",
+      "path": "https://orcid.org/0009-0002-6085-4246"
+    },
+    {
+      "title": "Tam MT Tran",
+      "role": "author",
+      "organization": "Southern Institute of Water Resources Research",
+      "path": "https://orcid.org/0009-0004-3363-6192"
+    }
+  ],
+  "resources": [
+    {
+      "name": "catalog_v1_0",
+      "path": "catalog_v1.0.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "bytes": 18068,
+      "hash": "sha256:ba5f68fe39488b2b3a1699bd0457899665aa345a0c8d25b4a774c0d606c4ca31",
+      "description": "Reach-level summary catalog for all 81 downstream river corridors.",
+      "license": "CC-BY-NC-4.0",
+      "schema": {
+        "fields": [
+          {
+            "name": "reach_id",
+            "type": "string",
+            "description": "Unique corridor reach identifier (<dam_id>_main)"
+          },
+          {
+            "name": "dam_id",
+            "type": "string",
+            "description": "Upstream dam identifier"
+          },
+          {
+            "name": "basin_name",
+            "type": "string",
+            "description": "River / sub-basin label"
+          },
+          {
+            "name": "tier",
+            "type": "string",
+            "description": "GOLD_15, STANDARD, or STANDARD_QA_ADVISORY"
+          },
+          {
+            "name": "qa_note",
+            "type": "string",
+            "description": "Quality advisory or benchmark note"
+          },
+          {
+            "name": "dam_lon",
+            "type": "number",
+            "description": "Upstream dam longitude (EPSG:4326)"
+          },
+          {
+            "name": "dam_lat",
+            "type": "number",
+            "description": "Upstream dam latitude (EPSG:4326)"
+          },
+          {
+            "name": "downstream_dam_id",
+            "type": "string",
+            "description": "Next downstream dam ID if applicable"
+          },
+          {
+            "name": "trimmed_centerline_km",
+            "type": "number",
+            "description": "Final trimmed downstream corridor length (km)"
+          },
+          {
+            "name": "corridor_area_km2",
+            "type": "number",
+            "description": "Corridor polygon area (km²)"
+          },
+          {
+            "name": "corridor_half_width_m",
+            "type": "number",
+            "description": "Buffer half-width around centerline (m)"
+          },
+          {
+            "name": "n_sar_rows",
+            "type": "integer",
+            "description": "Row count in corridor_sar_width Parquet"
+          },
+          {
+            "name": "n_swot_rows",
+            "type": "integer",
+            "description": "Row count in downstream_swot_nodes Parquet"
+          },
+          {
+            "name": "swot_product_type",
+            "type": "string",
+            "description": "RiverSP_Node or PIXC"
+          },
+          {
+            "name": "n_atl13_rows",
+            "type": "integer",
+            "description": "Row count in ICESat-2 ATL13 CSV (0 if DATA_GAP)"
+          },
+          {
+            "name": "n_flood_masks",
+            "type": "integer",
+            "description": "Count of 10 m uint8 SAR GeoTIFF flood masks"
+          },
+          {
+            "name": "sar_date_min",
+            "type": "string",
+            "description": "Earliest Sentinel-1/2 observation (ISO-8601 UTC)"
+          },
+          {
+            "name": "sar_date_max",
+            "type": "string",
+            "description": "Latest Sentinel-1/2 observation (ISO-8601 UTC)"
+          },
+          {
+            "name": "swot_date_min",
+            "type": "string",
+            "description": "Earliest SWOT observation (ISO-8601 UTC)"
+          },
+          {
+            "name": "swot_date_max",
+            "type": "string",
+            "description": "Latest SWOT observation (ISO-8601 UTC)"
+          }
+        ],
+        "primaryKey": "reach_id"
+      }
+    },
+    {
+      "name": "manifest_v1_0",
+      "path": "manifest_v1.0.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "bytes": 319286,
+      "hash": "sha256:707fbc44d14006d40c875e3d5d0941e00f05b02d50034b7e887c5114b3655c79",
+      "description": "Machine-readable manifest listing all 970 files and SHA-256 checksums inside release_v1.0.zip.",
+      "license": "CC-BY-NC-4.0"
+    },
+    {
+      "name": "data_dictionary",
+      "path": "DATA_DICTIONARY.md",
+      "format": "md",
+      "mediatype": "text/markdown",
+      "bytes": 5905,
+      "hash": "sha256:bf8ba8c5e958b6acd5d3c202bea4b30ef9e2d579e7324ae8d5c49c8057e0e278",
+      "description": "Complete schema, units, and QA notes for all layers.",
+      "license": "CC-BY-NC-4.0"
+    },
+    {
+      "name": "readme",
+      "path": "README.md",
+      "format": "md",
+      "mediatype": "text/markdown",
+      "bytes": 11265,
+      "hash": "sha256:bad3f1d13b01aec317f02e9d38a8b2b092c097a3e47f9b06e849c7ac1935e22f",
+      "description": "Dataset overview, quickstart (Python/DuckDB/QGIS), limitations, and citation.",
+      "license": "CC-BY-NC-4.0"
+    },
+    {
+      "name": "llms_txt",
+      "path": "llms.txt",
+      "format": "txt",
+      "mediatype": "text/plain",
+      "bytes": 5465,
+      "hash": "sha256:de5b51356e8eadc7cb72611f33d28b9ded802d8220cdd2d37df0213bf7515c78",
+      "description": "Concise AI-agent guide, file selector, and data caveats (llmstxt.org).",
+      "license": "CC-BY-NC-4.0"
+    },
+    {
+      "name": "citation_cff",
+      "path": "CITATION.cff",
+      "format": "cff",
+      "mediatype": "text/yaml",
+      "bytes": 2237,
+      "hash": "sha256:5371e0ad12c0ebd08ea8cb34f06fe942f8a479f2c0f21f951c958654efb72044",
+      "description": "Citation File Format 1.2.0 metadata with author ORCIDs and affiliations.",
+      "license": "CC-BY-NC-4.0"
+    },
+    {
+      "name": "release_v1_0_zip",
+      "path": "https://zenodo.org/records/25775203/files/release_v1.0.zip?download=1",
+      "format": "zip",
+      "mediatype": "application/zip",
+      "bytes": 66559466,
+      "hash": "sha256:18cc8a9ec69fb45bccc9b9e2c77a46259034ffa29c147c4445cec876d1cf8d5d",
+      "description": "Complete archive containing 970 files (81 polygons, 81 SAR/S2 width Parquets, 81 SWOT WSE Parquets, 48 ATL13 CSVs, 593 GeoTIFF flood masks). Byte-identical to v1.0.0.",
+      "license": "CC-BY-NC-4.0"
+    }
+  ],
+  "id": "https://doi.org/10.5281/zenodo.25714325",
+  "homepage": "https://doi.org/10.5281/zenodo.25714325"
+}
